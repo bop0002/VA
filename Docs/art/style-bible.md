@@ -15,6 +15,8 @@
 | Zombie, Shooter (ghost) | Đang dùng, **chưa chốt lại** | `Art/Enemies/enemy_zombie_idle2.png`, `enemy_ghost.png` | Zombie gốc từ `build_soft.py` (A_zombie_to), user sửa tay |
 | FireBall (homing), Rock (ném thẳng) | Đang dùng, **chưa chốt** | `Art/Projectiles/FireBall/`, `Art/Projectiles/Rock/` (10 frame: 1–5 bay, 6–10 nổ), `Prefabs/Weapon/FireBall/`, `Prefabs/Weapon/Rock/` | Asset free tải về (2026-10-20), thay Knife và Magic Wand |
 | Đạn Shooter | Đang dùng tạm | `Art/Projectiles/proj_enemy.png` | `build_fx.py` |
+| UI chọn nâng cấp (3 card pixel) | Asset xong, **chưa vào Unity** | `Tools/artpipe/v2/export_soft/UI/UpgradeCards/` | `build_ui_cards.py` (vẽ bằng code, mục 9) |
+| Icon vũ khí, gem XP, thanh EXP | Asset xong, **chưa vào Unity** | `export_soft/UI/Icons/`, `Gems/`, `XpBar/` | Foozle (CC0) + `build_ui_icons.py`, gen + `build_ui_assets.py`, `build_ui_xpbar.py` |
 
 Đường dẫn Unity tính từ `Assets/_Game/`. Script nằm ở `Tools/artpipe/v2/`.
 
@@ -162,3 +164,25 @@
 3. Claude đưa ra nhiều bản để user chọn, rồi chỉnh dần theo bản được chọn.
 4. Chỉ ghi vào `Assets/` khi user yêu cầu. Còn lại user tự đưa vào Unity.
 5. Khi user sửa tay một file, **file đó trở thành bản gốc**. Script phải đọc lại file đó, không được ghi đè.
+
+## 9. UI (chốt 2026-11-02, thay bản sách phép 2026-10-26)
+
+Toàn bộ UI là **pixel art**, lưới x3: 1 px art = 3 px ở 1080p, giống sprite trong game. Game dùng toàn tiếng Anh không dấu.
+
+- **Màn chọn nâng cấp:** 3 card giấy pixel trượt từ dưới lên, nền tối mờ. Ref: `inbox/TestV2UI/`.
+  - Khung card 9-slice vẽ bằng code (`build_ui_cards.py`): viền tối 1px, góc vát, highlight/bóng 1px, đường chỉ trong và hoa văn góc.
+  - Màu giấy **phương án C**: ramp `#4f4858 #8f8590 #c2b49a #ddd0b3 #efe7d4`, viền `#2e2836`.
+  - Trên card: icon, tiêu đề, mô tả, chữ NEW! màu đỏ son `#b5432f`.
+  - Hover, chữ "LEVEL UP!" (TMP trắng) và nền mờ đều làm bằng code, không có ảnh.
+  - Cách tránh "nhìn AI": không glow neon, không gradient mượt, không vẽ tay chi tiết.
+- **Font** (SIL OFL, `inbox/Fonts/`): Silkscreen Bold cho tiêu đề và NEW! (8px), "LEVEL UP!" (16px); Micro 5 cho mô tả (10px). Chỉ dùng đúng cỡ gốc hoặc bội số nguyên của cỡ đó.
+- **Icon vũ khí:** bộ Foozle 32×32 (CC0, viền trắng, sparkle dấu cộng). Trên card phóng x2 theo lưới art. Icon mới vẽ cùng kiểu Foozle.
+- **Gem XP:** 4 tier xanh lam / xanh lục / đỏ / vàng (gem tích trữ), viền tối cùng màu, highlight trắng.
+- **Thanh EXP:** màu vàng gốc của `xpbarref.png`, không vạch chia, không ngôi sao. Phủ kín đáy màn hình, cao 12px.
+
+**Animation màn chọn** (code, chạy unscaled time vì game đang pause):
+1. Nền mờ hiện dần, chữ LEVEL UP bật ra.
+2. 3 card trượt từ dưới lên, lệch nhau 0.07s, OutBack.
+3. Hover nhấc card lên. Khi chọn: viền chớp trắng, cả 3 card trượt xuống.
+
+Chi tiết import và Unity xem `Tools/artpipe/v2/export_soft/UI/UpgradeCards/README.md`.

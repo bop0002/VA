@@ -15,4 +15,7 @@ public class EnemyData : ScriptableObject
 
     [Header("Attack")]
     public EnemyRangedAttackData RangedAttack; // null cx dc
+
+    [Header("Reward")]
+    public float XpValue = 1f; // XP gem roi ra khi chet, <= 0 = khong roi
 }

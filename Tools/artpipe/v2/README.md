@@ -11,6 +11,10 @@ Hướng art đã chốt nằm ở `Docs/art/style-bible.md`. Lệnh chạy từ
 | `graveyard.py` | Tilemap Graveyard (✅ chốt, style flat) | `out/tilesheet_C_graveyard{,_labeled,_demo}.png`. Style `detail` và `flat_soft` vào `out/_archive` |
 | `graveyard_props.py` | 17 prop Graveyard | `export_soft/Props_Graveyard/`, `out/graveyard_props_*.png`, `graveyard_torch.gif` |
 | `mock_scene.py` | Bóng chân + cảnh giả lập đèn | `export_soft/Shadows/`, `out/mock_scene_*.png` |
+| `build_ui_assets.py` | Gem XP, gom icon và thanh EXP | `export_soft/UI/`, `out/ui/ui_assets_sheet.png`. Nguồn: `inbox/UIUpdgrade/` |
+| `build_ui_cards.py` | UI chọn nâng cấp: card pixel 9-slice + mock 4 bộ font pixel (OFL, chốt D_retro) | `export_soft/UI/UpgradeCards/`, `out/ui/cards/`. Font: `inbox/Fonts/` |
+| `build_ui_icons.py` | Icon vũ khí 32px kiểu Foozle (Garlick, chọn bản A) | `out/ui/icon_garlick*.png`, `ui_icons_compare.png` |
+| `build_ui_xpbar.py` | Thanh EXP pixel (chốt: màu gốc, đầu vuông, cao 12px) | `out/ui/xpbar_*`, `ui_xpbar_preview.png`, `ui_xpbar_full_mock.png` |
 | `build_fx.py` | Projectile từ Gemini (giờ chỉ còn dùng `proj_enemy`; FireBall/Rock là asset tải về) | `export_soft/Projectiles/proj_*.png` |
 | `build_soft.py` | Player và zombie gốc tách từ Gemini | `export_soft/A_zombie_to/` (chỉ xóa và tạo lại đúng thư mục này) |
 | `extract_soft.py` | Thư viện tách sprite chibi mềm (dùng `../artpipe.py`) | `out/soft/` |
@@ -40,3 +44,5 @@ Hướng art đã chốt nằm ở `Docs/art/style-bible.md`. Lệnh chạy từ
 | 2026-10-13 | Giữ sprite nhân vật gốc, không làm phẳng. Hòa nhập bằng bóng chân + Light 2D |
 | 2026-10-13 | Player v3: mắt chấm, tay khép, mũ đung đưa. User sửa tay bản cuối |
 | 2026-10-13 | Aura vẽ bằng code (v2, nét mỏng, 12 frame), màu H_lam_dao_tim, lõi rỗng |
+| 2026-10-26 | Icon Foozle pixel + Garlick bản A. Gem 4 tier. Thanh EXP pixel màu gốc, phủ đáy 12px (style-bible mục 9) |
+| 2026-11-02 | UI chọn nâng cấp đổi sang 3 card pixel trượt lên, font Silkscreen + Micro 5. Đã xóa bản sách phép vẽ tay (code, asset, script, prompt, doc) |

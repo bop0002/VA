@@ -32,12 +32,26 @@ public class WeaponController
         _initialized = true;
     }
 
-    private void Acquire(WeaponData data)
+    public int Count => _weapons.Count;
+
+    public bool Has(string id) => GetWeapon(id) != null;
+
+    public Weapon GetWeapon(string id)
     {
-        Weapon exiting = _weapons.Find(w=>w.Id==data.Id);
-        if (exiting != null)
+        for (int i = 0; i < _weapons.Count; i++)
         {
-            exiting.TryLevelUp();
+            if (_weapons[i].Id == id) return _weapons[i];
+        }
+        return null;
+    }
+
+    // co roi thi len cap, chua co thi them moi
+    public void Acquire(WeaponData data)
+    {
+        Weapon existing = GetWeapon(data.Id);
+        if (existing != null)
+        {
+            existing.TryLevelUp();
             return;
         }
         _weapons.Add(data.CreateRunTime());

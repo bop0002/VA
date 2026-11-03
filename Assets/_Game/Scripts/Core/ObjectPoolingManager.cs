@@ -12,6 +12,7 @@ public class ObjectPoolingManager : MonoBehaviour
     private GameObject _weaponProjectileHolder;
     private GameObject _enemyHolder;
     private GameObject _fxHolder;
+    private GameObject _pickupHolder;
     public static ObjectPoolingManager Instance { get; private set; }
     
     private void Awake()
@@ -37,7 +38,8 @@ public class ObjectPoolingManager : MonoBehaviour
         Prop,
         WeaponProjectile,
         Enemy,
-        Fx
+        Fx,
+        Pickup
     }
     
     private void SetUpEmpties()
@@ -58,6 +60,9 @@ public class ObjectPoolingManager : MonoBehaviour
 
         _fxHolder = new GameObject("Fx");
         _fxHolder.transform.SetParent(_emptyHolder.transform);
+
+        _pickupHolder = new GameObject("Pickup");
+        _pickupHolder.transform.SetParent(_emptyHolder.transform);
         
         DontDestroyOnLoad(_tileMapHolder.transform.parent);
         
@@ -115,6 +120,8 @@ public class ObjectPoolingManager : MonoBehaviour
                 return _enemyHolder;
             case PoolType.Fx:
                 return _fxHolder;
+            case PoolType.Pickup:
+                return _pickupHolder;
             default:
                 return null;
                 break;

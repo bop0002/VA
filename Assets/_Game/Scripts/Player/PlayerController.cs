@@ -10,16 +10,19 @@ public class PlayerController : ITargetable
 
     public Vector3 PlayerPosition { get; private set; }
     public Vector3 LastMoveDirection { get; private set; }
+    public PlayerExperience Experience { get; private set; }
+    public float PickupRange => _playerStats.PickupRange;
 
     // ITargetable
     public Vector2 Position => PlayerPosition;
     public float Radius => _playerStats.BodyRadius;
     public bool IsAlive => _player.IsAlive;
 
-    public PlayerController(PlayerView playerView, PlayerStats playerStats)
+    public PlayerController(PlayerView playerView, PlayerStats playerStats, LevelingData levelingData)
     {
         _playerStats = playerStats;
         _player = new Player(playerStats);
+        Experience = new PlayerExperience(levelingData, playerStats);
         _playerView = playerView;
         playerView.InitStat(_player);
         PlayerPosition = playerView.Position;

@@ -17,4 +17,5 @@ public class PlayerStats : ScriptableObject
     public float ExperienceGainRate;
     public float BodyRadius = 0.4f;          
     public float HitInvulnerability = 0.5f;  
+    public float PickupRange = 1.5f;         // gem vao tam nay thi bi hut ve player
 }
