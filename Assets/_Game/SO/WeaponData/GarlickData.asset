@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GarlickData
   Id: 2
   DisplayName: Garlick
-  Icon: {fileID: 1704369963331416471, guid: beb66f0388eccf849a96772ebe49b8a7, type: 3}
+  Icon: {fileID: 21300000, guid: 884f15343dd1d294f967c85ba6122d15, type: 3}
   Prefab: {fileID: 5190081236998357394, guid: b66a33848bda070469de79af96a80848, type: 3}
   Levels:
   - Speed: 1

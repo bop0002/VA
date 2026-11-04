@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RockData
   Id: 1
   DisplayName: Rock
-  Icon: {fileID: -1988313005, guid: 6b90931aedc40134ca8103e5d51f34f1, type: 3}
+  Icon: {fileID: 21300000, guid: b2e86e8bbb27b9a40ac45c4ef49ebb3d, type: 3}
   Prefab: {fileID: 8957572570679923362, guid: 8e37b681e95d5ea418726f07deccf1c9, type: 3}
   Levels:
   - Speed: 5

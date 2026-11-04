@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FireBallData
   Id: 3
   DisplayName: FireBall
-  Icon: {fileID: -5025235208797305419, guid: 4a832ee6f4c20894b8631d610cfdfbc6, type: 3}
+  Icon: {fileID: 21300000, guid: 321a2c74d9072884ea10dc2f4c301d47, type: 3}
   Prefab: {fileID: 9067889594832110098, guid: 11c28a28f675bbe4fad301b20c26e8f4, type: 3}
   Levels:
   - Speed: 5

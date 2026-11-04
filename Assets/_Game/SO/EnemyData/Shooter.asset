@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   Id: 2
   DisplayName: Zombie
-  Icon: {fileID: -5504826400998173309, guid: e23919a6d3fb5494a9c0929783e289dc, type: 3}
+  Icon: {fileID: 21300000, guid: 1a3766a26aaf7f24eb0ebc516de0b38b, type: 3}
   Prefab: {fileID: 3950164587230804675, guid: 7e377112d321a3f4ca23709343fd0e6d, type: 3}
   Stats:
     MaxHealth: 0
@@ -22,3 +22,4 @@ MonoBehaviour:
     Damage: 10
     BodyRadius: 0.3
   RangedAttack: {fileID: 11400000, guid: 6ff4db2ea30bfb740a90d9371d4cffc4, type: 2}
+  XpValue: 1
